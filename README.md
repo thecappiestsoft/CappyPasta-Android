@@ -1,5 +1,7 @@
 # KapiPasta - Android
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Android na CappySoft.pl](https://cappysoft.pl/2026/12/05/kapipasta-android/)
+
 Kurs programowania aplikacji mobilnych na Androida z kapibarą Kapi. Są dwa równorzędne kursy, **Kotlin** i **Java**, z tymi samymi zadaniami w obu językach. Teoria, zadania i emulator telefonu działają w przeglądarce, bez instalowania Android Studio.
 
 Materiał jest przygotowany pod **egzamin zawodowy INF.04** (część: programowanie aplikacji mobilnych) i podstawę programową technika programisty:
