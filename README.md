@@ -88,6 +88,8 @@ Build nie zapisze kursu, gdy:
 | `content/` | treść działów |
 | `tools/` | build, weryfikacja w przeglądarce, bundle |
 
+Silniki w `js/engines/` pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode). Emulator tego kursu ich nie wczytuje: Kotlina i Javę uruchamia interpreter ze `studio/js/emulator/`.
+
 ## Licencja
 
 MIT – zob. [LICENSE](LICENSE). © 2026 CappySoft.pl
