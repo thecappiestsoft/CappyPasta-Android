@@ -8,14 +8,17 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const inline = f => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script') + '\n</script>';
+// Kod wstawiany do <script>: </script zamknąłby znacznik, a <!-- z późniejszym <script sprawia, że parser HTML
+// pomija najbliższe </script> (stan "script data double escaped"). W napisach JS <\/ i <\! znaczą to samo co </ i <!
+const inline = f => '<script>\n' + read(f).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--') + '\n</script>';
 // lista skryptów silnika z js/droid/scripts.js
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(read('js/droid/scripts.js'), ctx);
 const W = ctx.window;
 const engine = (W.KD_FILES || []).map(f => 'studio/js/' + f + '.js').concat((W.KD_OWN || []).map(f => 'js/droid/' + f + '.js'));
 let html = read('index.html');
 html = html.replace(/<link rel="stylesheet" href="(?!https?:)([^"?]+)(?:\?[^"]*)?">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
-html = html.replace('<script>KD_SCRIPTS(\'\');</script>', engine.map(inline).join('\n'));
+// zamiana przez funkcję: w zwykłym tekście $' $& $` z kodu silnika byłyby wzorcami i wklejały fragmenty strony
+html = html.replace('<script>KD_SCRIPTS(\'\');</script>', () => engine.map(inline).join('\n'));
 html = html.replace(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g, (_, f) => inline(f));
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 const out = path.join(ROOT, 'dist', 'cappypasta-android.html');
