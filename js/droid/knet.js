@@ -1,4 +1,4 @@
-/* ===== KapiDroid: komunikacja sieciowa w emulatorze =====
+/* ===== CappyDroid: komunikacja sieciowa w emulatorze =====
    Symulowany serwer https://api.kapipasta.pl (bez prawdziwego internetu – wyniki są powtarzalne):
      GET  /capybaras           → tablica JSON [{id, name, weight, age}, …]
      GET  /capybaras/{id}      → obiekt JSON albo 404

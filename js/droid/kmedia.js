@@ -1,4 +1,4 @@
-/* ===== KapiDroid: multimedia w emulatorze =====
+/* ===== CappyDroid: multimedia w emulatorze =====
    MediaPlayer (create(context, R.raw.x), setDataSource/prepare, start, pause, stop, seekTo, isPlaying, duration,
    currentPosition, isLooping, setOnCompletionListener, release), VideoView (setVideoURI/setVideoPath, start, pause,
    stopPlayback, isPlaying, setOnCompletionListener) i ToneGenerator. Dźwięk jest symulowany: czas trwania pliku z res/raw

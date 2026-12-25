@@ -1,4 +1,4 @@
-/* ===== KapiDroid: powiadomienia, data i czas, intencje systemowe =====
+/* ===== CappyDroid: powiadomienia, data i czas, intencje systemowe =====
    NotificationChannel, NotificationManager(Compat), NotificationCompat.Builder → KD.notifs (baner w emulatorze);
    Calendar (z ustawialnym zegarem: krok 'clock'), DatePickerDialog / TimePickerDialog (kroki 'pickDate' / 'pickTime');
    zapis intencji systemowych (ACTION_DIAL, ACTION_VIEW, ACTION_SEND…) → KD.intents. */

@@ -1,6 +1,6 @@
-# KapiPasta - Android
+# CappyPasta - Android
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Android na CappySoft.pl](https://cappysoft.pl/2026/12/05/kapipasta-android/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Android na CappySoft.pl](https://cappysoft.pl/2026/12/05/kapipasta-android/)
 
 Kurs programowania aplikacji mobilnych na Androida z kapibarą Kapi. Są dwa równorzędne kursy, **Kotlin** i **Java**, z tymi samymi zadaniami w obu językach. Teoria, zadania i emulator telefonu działają w przeglądarce, bez instalowania Android Studio.
 
@@ -58,7 +58,7 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/kapipasta-android.html`. Projektant 🎨 potrzebuje obok niego folderu `studio/`.
+Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/cappypasta-android.html`. Projektant 🎨 potrzebuje obok niego folderu `studio/`.
 
 ## Budowanie treści
 
@@ -83,12 +83,12 @@ Build nie zapisze kursu, gdy:
 | Ścieżka | Co zawiera |
 |---|---|
 | `index.html`, `js/app.js`, `js/androidui.js`, `js/teacher.js`, `js/i18n.js`, `js/scenes.js`, `css/` | aplikacja kursu |
-| `js/droid/` | silnik KapiDroid: `droid.js` (uruchamianie i sprawdzanie), `j2k.js` (Java → Kotlin), `kfix.js`, `kext.js`, `ksql.js` (SQLite), `kmedia.js`, `knet.js` (sieć), `ksys.js` (powiadomienia, czas, intencje) |
+| `js/droid/` | silnik CappyDroid: `droid.js` (uruchamianie i sprawdzanie), `j2k.js` (Java → Kotlin), `kfix.js`, `kext.js`, `ksql.js` (SQLite), `kmedia.js`, `knet.js` (sieć), `ksys.js` (powiadomienia, czas, intencje) |
 | `studio/` | CappyCoder Android (projektant i emulator), bez zmian |
 | `content/` | treść działów |
 | `tools/` | build, weryfikacja w przeglądarce, bundle |
 
-Silniki w `js/engines/` pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode). Emulator tego kursu ich nie wczytuje: Kotlina i Javę uruchamia interpreter ze `studio/js/emulator/`.
+Silniki w `js/engines/` pochodzą ze wspólnego modułu **CappyCode**; wersję i skróty plików zapisuje `cappycode.json`. Poprawki wprowadzaj w CappyCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze CappyCode). Emulator tego kursu ich nie wczytuje: Kotlina i Javę uruchamia interpreter ze `studio/js/emulator/`.
 
 ## Licencja
 

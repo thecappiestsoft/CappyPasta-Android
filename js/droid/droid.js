@@ -1,4 +1,4 @@
-/* ===== KapiDroid: uruchamianie i sprawdzanie aplikacji na Androida w KapiPaście =====
+/* ===== CappyDroid: uruchamianie i sprawdzanie aplikacji na Androida w CappyPaście =====
    Silnik: emulator i interpreter Kotlina z CappyCoder Android (studio/js/…), poprawki w kfix.js, Java przez j2k.js.
    KD.mount(el)                 – emulator (Running Devices) w podanym elemencie (jeden na stronę, przenoszony między widokami)
    KD.run(files, lang, opts)    – buduje projekt i uruchamia aplikację; Promise<{ ok, err }>
@@ -41,7 +41,7 @@ const msg = (k, ...a) => { const f = (M[L()] || M.pl)[k]; return typeof f === 'f
 let BASE = null;
 function baseFiles() {
   if (BASE) return BASE;
-  const d = CC.templates.create({ template: 'empty', pkg: PKG, name: 'KapiPasta', lang: 'pl' });
+  const d = CC.templates.create({ template: 'empty', pkg: PKG, name: 'CappyPasta', lang: 'pl' });
   const f = {};
   for (const [p, v] of Object.entries(d.files)) { if (/\.(kt|java)$/.test(p) || /layout\/activity_main\.xml$/.test(p) || /values\/strings\.xml$/.test(p) || /AndroidManifest\.xml$/.test(p)) continue; f[p] = v; }
   BASE = { data: d, files: f };
@@ -72,7 +72,7 @@ ${perms.map(p => `    <uses-permission android:name="${p}" />\n`).join('')}    <
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.KapiPasta">
+        android:theme="@style/Theme.CappyPasta">
 ${acts.map(a => a === main ? `        <activity
             android:name=".${a}"
             android:exported="true">
@@ -100,14 +100,14 @@ KD.makeProject = function (files, lang, opts) {
         const kp = p.replace(/\.java$/, '.kt');
         out[kp] = r.kt; javaMaps[kp] = { java: name, map: r.map };
         srcs.push(text);
-      } catch (e) { if (e && e.java) errors.push({ file: name, line: e.line, col: e.col, msg: e.message }); else errors.push({ file: name, line: 1, col: 1, msg: 'KapiDroid: ' + (e && e.message || e) }); }
+      } catch (e) { if (e && e.java) errors.push({ file: name, line: e.line, col: e.col, msg: e.message }); else errors.push({ file: name, line: 1, col: 1, msg: 'CappyDroid: ' + (e && e.message || e) }); }
       continue;
     }
     out[p] = text;
     if (/\.kt$/.test(name)) srcs.push(text);
   }
-  if (!out[`${MAIN}/res/values/strings.xml`]) out[`${MAIN}/res/values/strings.xml`] = `<resources>\n    <string name="app_name">${opts.appName || 'KapiPasta'}</string>\n</resources>`;
-  else if (!/name="app_name"/.test(out[`${MAIN}/res/values/strings.xml`] || '')) out[`${MAIN}/res/values/strings.xml`] = (out[`${MAIN}/res/values/strings.xml`] || '<resources>\n</resources>').replace(/<resources([^>]*)>/, `<resources$1>\n    <string name="app_name">${opts.appName || 'KapiPasta'}</string>`);
+  if (!out[`${MAIN}/res/values/strings.xml`]) out[`${MAIN}/res/values/strings.xml`] = `<resources>\n    <string name="app_name">${opts.appName || 'CappyPasta'}</string>\n</resources>`;
+  else if (!/name="app_name"/.test(out[`${MAIN}/res/values/strings.xml`] || '')) out[`${MAIN}/res/values/strings.xml`] = (out[`${MAIN}/res/values/strings.xml`] || '<resources>\n</resources>').replace(/<resources([^>]*)>/, `<resources$1>\n    <string name="app_name">${opts.appName || 'CappyPasta'}</string>`);
   if (!files['AndroidManifest.xml']) {
     const perms = [];
     const all = Object.values(files).join('\n');
@@ -118,8 +118,8 @@ KD.makeProject = function (files, lang, opts) {
     out[`${MAIN}/AndroidManifest.xml`] = manifest(activitiesOf(srcs).length ? activitiesOf(srcs) : ['MainActivity'], perms, opts.appName);
   }
   // motyw aplikacji
-  if (!Object.keys(out).some(p => /values\/themes\.xml$/.test(p))) out[`${MAIN}/res/values/themes.xml`] = '<resources>\n    <style name="Theme.KapiPasta" parent="Theme.Material3.DayNight.NoActionBar" />\n</resources>';
-  const data = Object.assign({}, B.data, { id: 'kapipasta-run', name: opts.appName || 'KapiPasta', pkg: PKG, files: out });
+  if (!Object.keys(out).some(p => /values\/themes\.xml$/.test(p))) out[`${MAIN}/res/values/themes.xml`] = '<resources>\n    <style name="Theme.CappyPasta" parent="Theme.Material3.DayNight.NoActionBar" />\n</resources>';
+  const data = Object.assign({}, B.data, { id: 'kapipasta-run', name: opts.appName || 'CappyPasta', pkg: PKG, files: out });
   return { data, errors };
 };
 

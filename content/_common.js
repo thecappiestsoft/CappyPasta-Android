@@ -1,4 +1,4 @@
-// Wspólne pomocniki treści kursu KapiPasta - Android (ładowane przez tools/build.js w kontekście vm).
+// Wspólne pomocniki treści kursu CappyPasta - Android (ładowane przez tools/build.js w kontekście vm).
 // Teksty: T('po polsku', 'in English'). Kod: «pl|en» w napisach, identyfikatory po polsku tłumaczy DICT (wersja EN).
 // Kod ucznia w zadaniach „napisz”: fragment ⟦…⟧ – w kodzie startowym zastępuje go komentarz TODO.
 // Luki w zadaniach „uzupełnij”: __{odpowiedź}__ (alternatywy: __{a|||b}__).

@@ -1,4 +1,4 @@
-/* ===== KapiDroid: tłumacz Java -> Kotlin =====
+/* ===== CappyDroid: tłumacz Java -> Kotlin =====
    Kod aplikacji w Javie jest tłumaczony na Kotlina i uruchamiany tym samym interpreterem co kurs Kotlina (CappyCoder Android).
    Zakres: Java potrzebna w aplikacjach na Androida (klasy, pola, metody, jeden konstruktor, klasy wewnętrzne i anonimowe,
    lambdy, if/switch/pętle, tablice, kolekcje, wyjątki, rzutowania, instanceof, operator warunkowy).
@@ -543,7 +543,7 @@ function translate(src, opts) {
       case 'PreInc': return e.op + ex(e.e);
       case 'PostInc': return ex(e.e) + e.op;
       case 'Cond': return `(if (${ex(e.c)}) ${ex(e.a)} else ${ex(e.b)})`;
-      case 'Assign': throw new JErr('KapiDroid: przypisanie wewnątrz wyrażenia nie jest obsługiwane – zapisz je w osobnej instrukcji', e.line, e.col);
+      case 'Assign': throw new JErr('CappyDroid: przypisanie wewnątrz wyrażenia nie jest obsługiwane – zapisz je w osobnej instrukcji', e.line, e.col);
       case 'Lambda': return lambdaEx(e);
       case 'MethodRef': {
         if (e.n === 'new') return `{ ${ex(e.obj)}(it) }`;
@@ -553,7 +553,7 @@ function translate(src, opts) {
       case 'Bin': return bin(e);
       case 'SwitchExpr': return switchExpr(e);
     }
-    throw new JErr('KapiDroid: nieobsługiwane wyrażenie ' + e.k, e.line, e.col);
+    throw new JErr('CappyDroid: nieobsługiwane wyrażenie ' + e.k, e.line, e.col);
   }
   function lookupVarLocalOnly(n) { for (let k = scopes.length - 1; k >= 0; k--) { if (scopes[k].__ctorParams) return false; if (scopes[k].has(n)) return true; } return false; }
   function bin(e) {
@@ -584,7 +584,7 @@ function translate(src, opts) {
     if (op === '&&' || op === '||') return wrapB(e.l, op) + ' ' + op + ' ' + wrapB(e.r, op);
     const inf = { '&': 'and', '|': 'or', '^': 'xor', '<<': 'shl', '>>': 'shr', '>>>': 'ushr' }[op];
     if (inf) return '(' + ex(e.l) + ' ' + inf + ' ' + ex(e.r) + ')';
-    throw new JErr('KapiDroid: operator ' + op, e.line, e.col);
+    throw new JErr('CappyDroid: operator ' + op, e.line, e.col);
   }
   function wrapB(x, op) { const s = ex(x); return x.k === 'Bin' && (x.op === '||' && op === '&&') ? '(' + s + ')' : s; }
   // getX() -> x (właściwości Androida), isX() -> isX
@@ -834,7 +834,7 @@ function translate(src, opts) {
       case 'Labeled': { const sub = stmt(s.s); sub[0] = [s.label + '@ ' + sub[0][0], sub[0][1]]; return sub; }
       case 'LocalClass': return classLines(s.decl, false);
     }
-    throw new JErr('KapiDroid: nieobsługiwana instrukcja ' + s.k, s.line, s.col);
+    throw new JErr('CappyDroid: nieobsługiwana instrukcja ' + s.k, s.line, s.col);
   }
   const baseEl = t => (t.n === '[]' ? baseEl(t.el) : t);
   const depthOf = t => (t.n === '[]' ? 1 + depthOf(t.el) : 0);
@@ -1004,7 +1004,7 @@ function translate(src, opts) {
     const saveCls = cls; cls = info;
     const r = [];
     const ctors = D.members.filter(m => m.k === 'Ctor');
-    if (ctors.length > 1) throw new JErr(`KapiDroid: klasa ${D.name} ma kilka konstruktorów – w tym kursie klasa może mieć jeden konstruktor`, ctors[1].line, ctors[1].col);
+    if (ctors.length > 1) throw new JErr(`CappyDroid: klasa ${D.name} ma kilka konstruktorów – w tym kursie klasa może mieć jeden konstruktor`, ctors[1].line, ctors[1].col);
     const ctor = ctors[0] || null; info.ctor = ctor;
     let head = '';
     const vis = D.mods.has('private') ? 'private ' : '';
@@ -1023,7 +1023,7 @@ function translate(src, opts) {
       head += '(' + ctor.params.map(p => `p_${p.name}: ${kType(p.type, false)}`).join(', ') + ')';
       let st = ctor.body.st.slice();
       if (st.length && st[0].k === 'ExprStmt' && st[0].e.k === 'Call' && !st[0].e.obj && st[0].e.n === 'super') { const saveCP = ctorParams; ctorParams = ps; superArgs = '(' + st[0].e.args.map(ex).join(', ') + ')'; ctorParams = saveCP; st = st.slice(1); }
-      if (st.length && st[0].k === 'ExprStmt' && st[0].e.k === 'Call' && !st[0].e.obj && st[0].e.n === 'this') throw new JErr('KapiDroid: this(...) w konstruktorze nie jest obsługiwane', st[0].line, st[0].col);
+      if (st.length && st[0].k === 'ExprStmt' && st[0].e.k === 'Call' && !st[0].e.obj && st[0].e.n === 'this') throw new JErr('CappyDroid: this(...) w konstruktorze nie jest obsługiwane', st[0].line, st[0].col);
       ctorBody = { st, line: ctor.line, ps };
       popS();
     }

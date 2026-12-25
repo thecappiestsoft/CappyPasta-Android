@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weryfikacja treści KapiPasta - Android w Chrome bez okna (Playwright).
+"""Weryfikacja treści CappyPasta - Android w Chrome bez okna (Playwright).
 Użycie: verify.py jobs.json results.json – uruchamia każdą aplikację z jobs.json w emulatorze (tools/verify.html)."""
 import asyncio, json, sys, os, threading, http.server, socketserver, functools
 from playwright.async_api import async_playwright

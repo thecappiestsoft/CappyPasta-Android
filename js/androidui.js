@@ -1,5 +1,5 @@
-/* ===== KapiPasta - Android: lekcje, zadania, plac zabaw, emulator (Running Devices) i CappyCoder Android =====
-   Nadpisuje ogólne widoki z js/app.js. Aplikacje uruchamia KapiDroid (js/droid/*.js) – ten sam silnik, którym
+/* ===== CappyPasta - Android: lekcje, zadania, plac zabaw, emulator (Running Devices) i CappyCoder Android =====
+   Nadpisuje ogólne widoki z js/app.js. Aplikacje uruchamia CappyDroid (js/droid/*.js) – ten sam silnik, którym
    tools/build.js sprawdził treść kursu. */
 const mainFile = () => (S.course === 'kt' ? 'MainActivity.kt' : 'MainActivity.java');
 const langOfFile = f => (/\.xml$/.test(f) ? 'xml' : /\.kts?$/.test(f) ? 'kt' : /\.java$/.test(f) ? 'java' : 'text');
@@ -264,8 +264,8 @@ ${STUDIO_TASK ? `<button class="btn sm pri" data-act="studiotask">⬇ ${tr('stud
   // projekt w Kotlinie: kod z kursu Javy zastępuje pusta aktywność w Kotlinie (CappyCoder edytuje Kotlina i układy XML)
   const src = Object.assign({}, files);
   if (S.course === 'java') { for (const k of Object.keys(src)) if (/\.java$/.test(k)) delete src[k]; src['MainActivity.kt'] = `package ${KD.PKG}\n\nimport android.os.Bundle\nimport androidx.appcompat.app.AppCompatActivity\n\nclass MainActivity : AppCompatActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n    }\n}\n`; }
-  const { data } = KD.makeProject(src, 'kt', { appName: 'KapiPasta' });
-  data.id = 'kapipasta'; data.name = 'KapiPasta';
+  const { data } = KD.makeProject(src, 'kt', { appName: 'CappyPasta' });
+  data.id = 'kapipasta'; data.name = 'CappyPasta';
   let tries = 0;
   const push = () => {
     tries++;
@@ -360,4 +360,4 @@ afterRender = function () {
   devMount();
 };
 /* status silnika na pasku stanu */
-window.ENG = { kt: { label: 'KapiDroid · Kotlin', state: 'ready', onState() { return () => {}; } }, java: { label: 'KapiDroid · Java → Kotlin', state: 'ready', onState() { return () => {}; } } };
+window.ENG = { kt: { label: 'CappyDroid · Kotlin', state: 'ready', onState() { return () => {}; } }, java: { label: 'CappyDroid · Java → Kotlin', state: 'ready', onState() { return () => {}; } } };

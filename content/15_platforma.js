@@ -19,7 +19,7 @@ findViewById<Button>(R.id.btnStrona).setOnClickListener {
 findViewById<Button>(R.id.btnUdostepnij).setOnClickListener {
     val intent = Intent(Intent.ACTION_SEND)
     intent.type = "text/plain"
-    intent.putExtra(Intent.EXTRA_TEXT, "«Uczę się Androida w KapiPaście!|I am learning Android in KapiPasta!»")
+    intent.putExtra(Intent.EXTRA_TEXT, "«Uczę się Androida w CappyPaście!|I am learning Android in CappyPasta!»")
     startActivity(Intent.createChooser(intent, "«Udostępnij|Share»"))
 }`;
 const SYS_J = `Button btnZadzwon = findViewById(R.id.btnZadzwon);
@@ -30,7 +30,7 @@ Button btnUdostepnij = findViewById(R.id.btnUdostepnij);
 btnUdostepnij.setOnClickListener(v -> {
     Intent intent = new Intent(Intent.ACTION_SEND);
     intent.setType("text/plain");
-    intent.putExtra(Intent.EXTRA_TEXT, "«Uczę się Androida w KapiPaście!|I am learning Android in KapiPasta!»");
+    intent.putExtra(Intent.EXTRA_TEXT, "«Uczę się Androida w CappyPaście!|I am learning Android in CappyPasta!»");
     startActivity(Intent.createChooser(intent, "«Udostępnij|Share»"));
 });`;
 const A15_SYS = APP({ xml: X15_SYS, kt: KACT({ create: SYS_K }), java: JACT({ create: SYS_J }) });

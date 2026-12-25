@@ -1,4 +1,4 @@
-/* ===== KapiDroid: poprawki i uzupełnienia interpretera Kotlina z CappyCoder Android =====
+/* ===== CappyDroid: poprawki i uzupełnienia interpretera Kotlina z CappyCoder Android =====
    Pliki w studio/ (CappyCoder Android) zostają nietknięte – tu nadpisujemy wybrane metody prototypów. */
 (function () {
 'use strict';

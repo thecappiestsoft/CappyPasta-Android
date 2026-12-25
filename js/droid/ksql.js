@@ -1,4 +1,4 @@
-/* ===== KapiDroid: SQLite dla emulatora =====
+/* ===== CappyDroid: SQLite dla emulatora =====
    SQLiteOpenHelper (onCreate / onUpgrade), SQLiteDatabase (execSQL, rawQuery, insert, update, delete, query),
    ContentValues i Cursor. Mały silnik SQL: CREATE/DROP TABLE, INSERT, SELECT (WHERE, ORDER BY, LIMIT, GROUP BY,
    funkcje agregujące), UPDATE, DELETE. Dane trwałe w localStorage (cc.db.<pakiet>.<nazwa>) – przetrwają restart aplikacji. */

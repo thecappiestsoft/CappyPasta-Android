@@ -1,4 +1,4 @@
-/* ===== KapiDroid: dodatkowe API Androida dla kursu =====
+/* ===== CappyDroid: dodatkowe API Androida dla kursu =====
    - obrót ekranu jak w Androidzie: aktywność jest niszczona i tworzona od nowa, onSaveInstanceState(Bundle) i
      onCreate(savedInstanceState), automatyczne przywracanie stanu widoków z id (EditText, CheckBox, Switch, SeekBar…),
      ViewModel przetrwa obrót (ale nie ponowne uruchomienie aplikacji),

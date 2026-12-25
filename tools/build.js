@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ===== KapiPasta - Android: budowanie kursu =====
+/* ===== CappyPasta - Android: budowanie kursu =====
    1) wczytuje content/_common.js i content/NN_*.js (vm),
    2) tworzy 4 warianty: Kotlin/Java × PL/EN (teksty T(), «pl|en», słownik DICT, fragmenty ⟦…⟧ i luki __{…}__),
    3) sprawdza wszystko w prawdziwym emulatorze (tools/verify.py → Chrome bez okna → tools/verify.html):
