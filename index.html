@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CappyPasta - Android</title>
+  <meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappyPasta - Android: kurs tworzenia aplikacji mobilnych na Androida (Kotlin i Java) z kapibarą Kapi. Emulator telefonu w przeglądarce, projektant ekranów CappyCoder Android, zadania sprawdzane automatycznie.">
   <link rel="icon" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +16,12 @@
   <link rel="stylesheet" href="studio/css/emulator.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/ui2.css?v=202612051829">
+  <link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body class="robot light ide-intellij">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-alert" class="sr-only" role="alert"></div>
   <div id="app"></div>
 
   <!-- Wygenerowane przez tools/build.js: kurs Kotlin i Java (PL + EN, odpowiedzi zaplombowane) -->
@@ -36,5 +41,7 @@
   <!-- panel nauczyciela -->
   <script src="js/teacher.js"></script>
   <script src="js/ui2.js?v=202612051829"></script>
+  <!-- dostępność (WCAG 2.2 AA) -->
+  <script src="js/cappy-a11y.js"></script>
 </body>
 </html>
