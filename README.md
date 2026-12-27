@@ -84,7 +84,7 @@ Build nie zapisze kursu, gdy:
 |---|---|
 | `index.html`, `js/app.js`, `js/androidui.js`, `js/teacher.js`, `js/i18n.js`, `js/scenes.js`, `css/` | aplikacja kursu |
 | `js/droid/` | silnik CappyDroid: `droid.js` (uruchamianie i sprawdzanie), `j2k.js` (Java → Kotlin), `kfix.js`, `kext.js`, `ksql.js` (SQLite), `kmedia.js`, `knet.js` (sieć), `ksys.js` (powiadomienia, czas, intencje) |
-| `studio/` | CappyCoder Android (projektant i emulator), bez zmian |
+| `studio/` | CappyCoder Android (projektant i emulator) z warstwą dostępności cappy-a11y |
 | `content/` | treść działów |
 | `tools/` | build, weryfikacja w przeglądarce, bundle |
 

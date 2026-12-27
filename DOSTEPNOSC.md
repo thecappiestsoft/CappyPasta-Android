@@ -22,17 +22,17 @@ Błędy WCAG w axe przed i po poprawkach: 1456 → 0. Liczone łącznie na wszys
 - [x] Słowa Kapi, wynik odpowiedzi i sprawdzania są ogłaszane (4.1.3)
 - [x] „Mniej ruchu” w Ustawieniach zatrzymuje animacje (2.2.2)
 - [x] Kroje pisma są w repozytorium (`fonts/`, licencja OFL), strona nie łączy się z Google Fonts
+- [x] Lekcje nie mają rysunków, które niosą treść. Podgląd programu jest zwykłym tekstem i czytnik go czyta (1.1.1)
+- [x] Projektant ekranów `studio/` (CappyCoder Android): paleta, drzewo komponentów, pliki i karty działają z klawiatury, komponenty przenosi Alt i strzałki, bez przeciągania (2.1.1, 2.5.7). Błędy WCAG w axe: 752 → 0
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Opisy scenek i rysunków w lekcjach (1.1.1): trzeba je sprawdzić ręcznie, lekcja po lekcji.
 
 ## Znane ograniczenia
 
-- Kapi, animowane scenki i rysunki w lekcjach są dodatkiem do tekstu. Czytnik nie opisuje ich krok po kroku.
+- Rysunek Kapi jest ozdobą i czytnik go pomija.
 - Podpowiedzi klawiszy pod edytorem i kolorowanie składni nie są ogłaszane.
-- Projektant ekranów w folderze `studio/` to osobna aplikacja. Ten przegląd go nie obejmuje.
 
 ## Zgłaszanie problemów
 

@@ -256,7 +256,7 @@ function openStudio(files, from) {
   const d = document.createElement('div'); d.className = 'studio-ov'; d.id = 'studio';
   d.innerHTML = `<div class="studio-bar"><span class="lg">${logoSvg()}</span><b>CappyCoder Android</b><span class="muted">(${tr('studioD')})</span><span class="sp"></span>
 ${STUDIO_TASK ? `<button class="btn sm pri" data-act="studiotask">⬇ ${tr('studioTask')}</button>` : ''}<button class="btn sm ${STUDIO_TASK ? '' : 'pri'}" data-act="studioback">⬇ ${tr('studioBack')}</button><button class="btn sm ghost" data-act="studioclose" aria-label="${tr('close')}">✕</button></div>
-<iframe src="studio/index.html?v=2" title="CappyCoder Android"></iframe>`;
+<iframe src="studio/index.html?v=3" title="CappyCoder Android"></iframe>`;
   // ustawienia CappyCoder (ta sama domena = wspólny localStorage): język, motyw, bez ekranu powitalnego
   try { localStorage.setItem('cc.lang', JSON.stringify(S.lang)); localStorage.setItem('cc.theme', JSON.stringify(S.mode === 'dark' ? 'dark' : 'light')); localStorage.setItem('cc.onboarded', 'true'); } catch (e) { }
   document.body.appendChild(d); S.studioRuns = (S.studioRuns || 0) + 1; checkBadges(); save();
