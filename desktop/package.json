@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-android",
   "productName": "CappyPasta-Android",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Aplikacje na Androida w Kotlinie lub Javie z emulatorem telefonu w przeglądarce. 17 działów pod INF.04. Za darmo, bez logowania.",
   "main": "main.js",
